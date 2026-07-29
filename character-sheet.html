@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>The Frost-Beast · Character Sheet</title>
+<style>
+@font-face { font-family:'Cinzel'; src:url('fonts/Cinzel-Regular.ttf'); font-weight:400; }
+@font-face { font-family:'Cinzel'; src:url('fonts/Cinzel-Bold.ttf'); font-weight:700; }
+@font-face { font-family:'Cinzel'; src:url('fonts/Cinzel-Black.ttf'); font-weight:900; }
+@font-face { font-family:'Spectral'; src:url('fonts/Spectral-Regular.ttf'); font-weight:400; font-style:normal; }
+@font-face { font-family:'Spectral'; src:url('fonts/Spectral-Italic.ttf'); font-weight:400; font-style:italic; }
+@font-face { font-family:'Spectral'; src:url('fonts/Spectral-Medium.ttf'); font-weight:500; font-style:normal; }
+@font-face { font-family:'Spectral'; src:url('fonts/Spectral-SemiBold.ttf'); font-weight:600; font-style:normal; }
+@font-face { font-family:'Spectral'; src:url('fonts/Spectral-Bold.ttf'); font-weight:700; font-style:normal; }
+
+/* ===== PALETTE =====
+  parchment  #f4efe0
+  slate      #1c2b30
+  glacier    #2f8fa8
+  rime       #bfe7ee
+  moss       #6b7d5e
+*/
+
+@page { size: letter; margin: 0; }
+* { box-sizing: border-box; margin:0; padding:0; }
+body { font-family:'Spectral'; }
+
+.page {
+  width: 8.5in; height: 11in;
+  background: radial-gradient(ellipse at 20% -10%, #fbf7ea 0%, #f4efe0 55%);
+  position: relative;
+  page-break-after: always;
+}
+
+/* ---- header band ---- */
+.band {
+  background: radial-gradient(ellipse at 12% 20%, #253a41 0%, #1c2b30 65%);
+  color: #f4efe0;
+  padding: 0.22in 0.5in 0.2in;
+  position: relative;
+}
+.band::after{
+  content:"";
+  position:absolute; left:0; right:0; bottom:0; height:4px;
+  background: linear-gradient(90deg, transparent, #2f8fa8 15%, #bfe7ee 50%, #2f8fa8 85%, transparent);
+}
+.title-row { display:flex; align-items:center; gap:0.14in; }
+.title-row svg { flex:none; }
+.epithet {
+  font-family:'Cinzel'; font-weight:900; font-size:29pt; letter-spacing:1.5px;
+  color:#eaf6f9;
+}
+.subtitle {
+  font-family:'Cinzel'; font-weight:400; font-size:9.3pt; letter-spacing:2.2px;
+  color:#7fc4d4; text-transform:uppercase; margin-top:2px;
+}
+.idline{
+  display:inline-block; border-bottom:1px solid #4a6067; height:13px; width:100%;
+}
+.idgrid{
+  margin-top:0.14in;
+  display:grid; grid-template-columns:repeat(4,1fr); gap:0.1in 0.28in;
+}
+.idgrid div{ font-size:8.1pt; line-height:1.35; color:#dcecef;}
+.idgrid b{
+  display:block; font-family:'Cinzel'; font-size:6.6pt; letter-spacing:1px;
+  color:#6fb8c9; text-transform:uppercase; margin-bottom:1px; font-weight:700;
+}
+
+/* ---- content wrapper ---- */
+.content { padding: 0.15in 0.5in 0.12in; }
+
+/* ---- vitals strip ---- */
+.vitals-title, .section-title{
+  font-family:'Cinzel'; font-weight:700; font-size:10.5pt; letter-spacing:1.6px;
+  color:#1c2b30; text-transform:uppercase;
+  margin-bottom:0.08in;
+  display:flex; align-items:center; justify-content:space-between;
+}
+.vitals-title::after, .section-title::after{
+  content:""; display:block; height:1px; flex:1; margin-left:0.12in;
+  background-image: repeating-linear-gradient(90deg, #2f8fa8 0px, #2f8fa8 4px, transparent 4px, transparent 9px);
+}
+.vitals{
+  display:grid; grid-template-columns:repeat(4,1fr); gap:0.1in;
+  margin-bottom:0.2in;
+}
+.vital-chip{
+  background:#fffdf7; border:1px solid #d8cfb4; border-radius:7px;
+  padding:0.08in 0.1in; display:flex; align-items:center; gap:0.08in;
+}
+.vital-chip svg{ flex:none; color:#2f8fa8; }
+.vital-chip .vlabel{
+  font-family:'Cinzel'; font-size:6.3pt; letter-spacing:0.8px;
+  color:#8a8368; text-transform:uppercase; line-height:1.1;
+}
+.vital-chip .vvalue{
+  font-family:'Spectral'; font-weight:700; font-size:13.5pt; color:#1c2b30; line-height:1.1;
+}
+.vital-chip .vsub{ font-family:'Spectral'; font-size:7.6pt; color:#6b6450; }
+.hp-tracker{ display:flex; align-items:baseline; gap:5px; margin-top:2px; }
+.hp-tracker .hpsep{ font-size:10pt; color:#8a8368; }
+.hpblank2{ display:inline-block; width:0.58in; border-bottom:1px solid #b9ac8d; height:13px; }
+
+/* ---- two column body ---- */
+.cols{ display:flex; gap:0.3in; }
+.col{ flex:1; min-width:0; }
+
+table.stat{ width:100%; border-collapse:collapse; margin-bottom:0.18in; }
+table.stat th{
+  font-family:'Cinzel'; font-size:6.6pt; letter-spacing:0.6px; text-transform:uppercase;
+  color:#8a8368; text-align:left; font-weight:700; padding:2px 4px; border-bottom:1px solid #d8cfb4;
+}
+table.stat td{
+  font-family:'Spectral'; font-size:9pt; padding:3px 4px; border-bottom:0.5px solid #e6dfc9;
+  color:#242524;
+}
+table.stat td.num{ text-align:center; font-weight:600; }
+table.stat tr:last-child td{ border-bottom:1px solid #d8cfb4; }
+.star{ color:#2f8fa8; font-size:8pt; }
+
+.tagrow{ display:flex; flex-wrap:wrap; gap:0.06in; margin:0.1in 0 0.2in; }
+.tag{
+  font-size:7.3pt; font-style:italic; color:#4d5c45; background:#e9ecdf;
+  border:0.5px solid #ccd6bd; border-radius:9px; padding:2px 8px;
+}
+
+.box{
+  background:#fffdf7; border:1px solid #d8cfb4; border-radius:8px;
+  padding:0.12in 0.14in; margin-bottom:0.16in;
+}
+.box h4{
+  font-family:'Cinzel'; font-size:8.6pt; letter-spacing:0.8px; color:#1c2b30;
+  text-transform:uppercase; margin-bottom:0.06in; display:flex; align-items:center; gap:5px;
+}
+.box h4 svg{ color:#2f8fa8; }
+.box p, .box li{ font-size:8.3pt; line-height:1.42; color:#333; }
+.box ul{ padding-left:14px; margin-top:2px; }
+.plist{ display:flex; flex-direction:column; gap:0.09in; }
+.plist .row{ display:flex; justify-content:space-between; gap:6px; font-size:8.3pt;}
+.plist .row b{ font-weight:600; }
+
+.chiplist{ display:flex; flex-wrap:wrap; gap:0.05in; }
+.chip{
+  font-size:7.6pt; background:#eef3f0; border:0.5px solid #cddad3; color:#33463a;
+  border-radius:5px; padding:1.5px 6px;
+}
+
+.notebox{ background:#fffdf7; border:1px solid #d8cfb4; border-radius:8px; padding:0in 0.16in; height: 16.47rem;}
+.ruleline{ height:0.226in; border-bottom:1px solid #ded2b0; }
+
+/* ---- spellcasting header stats (page 2 band) ---- */
+.spellstats{ display:flex; gap:0.28in; margin-top:0.13in; }
+.spellstat .slabel{
+  font-family:'Cinzel'; font-size:6.6pt; letter-spacing:1px; text-transform:uppercase; color:#6fb8c9;
+}
+.spellstat .sval{ font-family:'Spectral'; font-weight:700; font-size:14pt; color:#eaf6f9; margin-top:1px;}
+.slotbox{ display:inline-block; width:11px; height:11px; border:1.4px solid #bfe7ee; margin-right:3px; border-radius:2px; vertical-align:middle;}
+
+/* ---- spell entries ---- */
+.spell{ margin-bottom:0.05in; }
+.spell .sname{ display:flex; align-items:baseline; gap:4px; flex-wrap:wrap; }
+.spell .sname b{ font-family:'Spectral'; font-weight:700; font-size:9.6pt; color:#1c2b30; }
+.spell .stagx{ font-size:6.1pt; color:#8a6f2f; background:#f2e9d2; border:0.5px solid #ddc98e; border-radius:8px; padding:0.5px 4px; text-transform:uppercase; letter-spacing:0.2px;}
+.spell .stagr{ font-size:6.1pt; color:#3d7d8f; background:#e4eef0; border:0.5px solid #b9d7dd; border-radius:8px; padding:0.5px 4px; text-transform:uppercase; letter-spacing:0.2px;}
+.spell .sdesc{ font-size:7.8pt; font-style:normal; color:#333; line-height:1.3; margin-top:1px; }
+/* ---- equipment checklist ---- */
+.equip-wrap{ display:flex; gap:0.3in; }
+.equip-wrap > div{ flex:1; min-width:0; }
+.equip-group{ margin-bottom:0.04in; }
+.equip-group h5{
+  font-family:'Cinzel'; font-size:7.6pt; letter-spacing:0.8px; color:#1c2b30;
+  text-transform:uppercase; margin-bottom:3px; padding-bottom:2px; border-bottom:0.75px solid #cdbf9a;
+}
+.equip-group ul{ list-style:none; }
+.equip-group li{
+  font-size:8pt; color:#333; padding:1.4px 0 1.4px 15px; position:relative; line-height:1.3;
+}
+.equip-group li::before{
+  content:""; position:absolute; left:0; top:3.5px; width:8px; height:8px;
+  border:1px solid #a8988e; border-radius:1.5px;
+}
+.currency-field{
+  font-family:'Cinzel'; font-size:7.6pt; letter-spacing:0.8px; color:#1c2b30; text-transform:uppercase;
+  margin-bottom:0.07in; display:flex; align-items:baseline; gap:8px;
+}
+.cur-blank{
+  font-family:'Spectral'; font-style:italic; font-weight:400; text-transform:none; letter-spacing:0;
+  font-size:8.5pt; color:#c9c0a8; border-bottom:0.75px solid #ded2b0; padding-bottom:2px; display:inline-block; width:2in;
+}
+.found-wrap{ margin-top:0.03in; }
+.found-lines{ display:flex; gap:0.16in; margin-bottom:0.03in; }
+.eqbox{ display:inline-block; width:8px; height:8px; border:1px solid #a8988e; border-radius:1.5px; margin-right:5px; vertical-align:middle;}
+.eqblank{ display:inline-block; width:1.5in; border-bottom:0.75px solid #ded2b0; height:11px; vertical-align:bottom;}
+
+/* ---- origin band (bottom, dark, page 2) ---- */
+.origin{
+  background: radial-gradient(ellipse at 85% 120%, #253a41 0%, #1c2b30 60%);
+  color:#e9e2cf; padding:0.13in 0.5in 0.15in; position:relative; margin-top:auto;
+}
+.origin::before{
+  content:""; position:absolute; left:0; right:0; top:0; height:4px;
+  background: linear-gradient(90deg, transparent, #2f8fa8 15%, #bfe7ee 50%, #2f8fa8 85%, transparent);
+}
+.origin h3{
+  font-family:'Cinzel'; font-weight:700; font-size:10.5pt; letter-spacing:2px; color:#bfe7ee;
+  margin-bottom:0.05in;
+}
+.origin p{ font-size:8.2pt; line-height:1.34; color:#e9e2cf; }
+.origin .quote{
+  margin-top:0.07in; padding-left:0.16in; border-left:2px solid #2f8fa8;
+  font-style:italic; font-size:7.8pt; color:#bcd2d6; line-height:1.3;
+}
+</style>
+</head>
+<body>
+
+<!-- ============ PAGE 1 : FRONT ============ -->
+<div class="page">
+  <div class="band">
+    <div class="title-row">
+      <svg width="34" height="34" viewBox="0 0 24 24"><g stroke="#bfe7ee" stroke-width="1.1" stroke-linecap="round"><line x1="12" y1="3" x2="12" y2="21"/><line x1="19.79" y1="7.5" x2="4.21" y2="16.5"/><line x1="19.79" y1="16.5" x2="4.21" y2="7.5"/></g><g fill="#bfe7ee"><circle cx="12" cy="3" r="1"/><circle cx="12" cy="21" r="1"/><circle cx="19.79" cy="7.5" r="1"/><circle cx="4.21" cy="16.5" r="1"/><circle cx="19.79" cy="16.5" r="1"/><circle cx="4.21" cy="7.5" r="1"/></g></svg>
+      <div>
+        <div class="epithet">THE FROST-BEAST</div>
+        <div class="subtitle">Level 1 Human Druid</div>
+      </div>
+    </div>
+    <div class="idgrid">
+      <div><b>Character Name</b><span class="idline"></span></div>
+      <div><b>Species</b>Human</div>
+      <div><b>Background</b>Rune Carver</div>
+      <div><b>Alignment</b>Neutral Good</div>
+      <div><b>Class &amp; Level</b>Druid 1</div>
+      <div><b>Origin Feat</b>Musician</div>
+      <div><b>Background Feat</b>Rune Shaper</div>
+      <div><b>Experience</b><span class="idline" style="width:0.5in;"></span> / 300 XP</div>
+    </div>
+  </div>
+
+  <div class="content">
+    <div class="vitals-title">Core Vitals</div>
+    <div class="vitals">
+      <div class="vital-chip">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 2 L20 5 V11 C20 16.5 16.5 20.5 12 22 C7.5 20.5 4 16.5 4 11 V5 Z"/></svg>
+        <div><div class="vlabel">Armor Class</div><div class="vvalue">18</div></div>
+      </div>
+      <div class="vital-chip">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 21 C12 21 4 14 4 8.5 C4 5.5 6.5 3 9.5 3 C11 3 12 4 12 4.6 C12 4 13 3 14.5 3 C17.5 3 20 5.5 20 8.5 C20 14 12 21 12 21 Z"/></svg>
+        <div><div class="vlabel">Hit Points</div><div class="vvalue">11 <span class="vsub">max</span></div></div>
+      </div>
+      <div class="vital-chip">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 2 L22 12 L12 22 L2 12 Z"/></svg>
+        <div><div class="vlabel">Hit Dice</div><div class="vvalue">1d8</div></div>
+      </div>
+      <div class="vital-chip">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12 H7 L9 6 L13 18 L15 12 H22"/></svg>
+        <div>
+          <div class="vlabel">Current / Temp HP</div>
+          <div class="hp-tracker"><span class="hpblank2"></span><span class="hpsep">/</span><span class="hpblank2"></span></div>
+        </div>
+      </div>
+      <div class="vital-chip">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M13 2 L4 14 H11 L9 22 L20 10 H13 Z"/></svg>
+        <div><div class="vlabel">Initiative</div><div class="vvalue">+2</div></div>
+      </div>
+      <div class="vital-chip">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 2 L14.8 8.6 L22 9.3 L16.6 14 L18.2 21 L12 17.3 L5.8 21 L7.4 14 L2 9.3 L9.2 8.6 Z"/></svg>
+        <div><div class="vlabel">Prof. Bonus</div><div class="vvalue">+2</div></div>
+      </div>
+      <div class="vital-chip">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M2 12 C2 12 5.8 5.5 12 5.5 C18.2 5.5 22 12 22 12 C22 12 18.2 18.5 12 18.5 C5.8 18.5 2 12 2 12 Z"/><circle cx="12" cy="12" r="2.6"/></svg>
+        <div><div class="vlabel">Passive Perc.</div><div class="vvalue">15</div></div>
+      </div>
+      <div class="vital-chip">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="3" y1="8" x2="13" y2="8"/><line x1="3" y1="12" x2="17" y2="12"/><line x1="3" y1="16" x2="10" y2="16"/></svg>
+        <div><div class="vlabel">Speed</div><div class="vvalue">30 ft.</div></div>
+      </div>
+    </div>
+
+    <div class="cols">
+      <div class="col">
+        <div class="section-title">Ability Scores</div>
+        <table class="stat">
+          <tr><th>Ability</th><th>Score</th><th>Mod</th><th>Save</th></tr>
+          <tr><td>Strength</td><td class="num">10</td><td class="num">+0</td><td class="num">+0</td></tr>
+          <tr><td>Dexterity</td><td class="num">14</td><td class="num">+2</td><td class="num">+2</td></tr>
+          <tr><td>Constitution</td><td class="num">16</td><td class="num">+3</td><td class="num">+3</td></tr>
+          <tr><td>Intelligence</td><td class="num">8</td><td class="num">−1</td><td class="num">+1 <span class="star">★</span></td></tr>
+          <tr><td>Wisdom</td><td class="num">17</td><td class="num">+3</td><td class="num">+5 <span class="star">★</span></td></tr>
+          <tr><td>Charisma</td><td class="num">8</td><td class="num">−1</td><td class="num">−1</td></tr>
+        </table>
+
+        <div class="section-title">Skills</div>
+        <table class="stat">
+          <tr><th>Skill</th><th>Ability</th><th>Bonus</th></tr>
+          <tr><td>Athletics</td><td class="num">STR</td><td class="num">+2 <span class="star">★</span></td></tr>
+          <tr><td>Insight</td><td class="num">WIS</td><td class="num">+5 <span class="star">★</span></td></tr>
+          <tr><td>Perception</td><td class="num">WIS</td><td class="num">+5 <span class="star">★</span></td></tr>
+          <tr><td>Survival</td><td class="num">WIS</td><td class="num">+5 <span class="star">★</span></td></tr>
+          <tr><td>History</td><td class="num">INT</td><td class="num">+1 <span class="star">★</span></td></tr>
+        </table>
+
+        <div class="section-title">Field Notes</div>
+        <div class="notebox">
+          <div class="ruleline">&nbsp;</div>
+          <div class="ruleline">&nbsp;</div>
+          <div class="ruleline">&nbsp;</div>
+          <div class="ruleline">&nbsp;</div>
+          <div class="ruleline">&nbsp;</div>
+          <div class="ruleline">&nbsp;</div>
+          <div class="ruleline">&nbsp;</div>
+          <div class="ruleline">&nbsp;</div>
+          <div class="ruleline">&nbsp;</div>
+          <div class="ruleline">&nbsp;</div>
+          <div class="ruleline">&nbsp;</div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="section-title">Proficiencies</div>
+        <div class="box">
+          <h4>Saving Throws</h4>
+          <div class="chiplist"><span class="chip">Intelligence</span><span class="chip">Wisdom</span></div>
+          <h4 style="margin-top:0.09in">Armor &amp; Weapons</h4>
+          <div class="chiplist"><span class="chip">Medium Armor</span><span class="chip">Martial Weapons</span></div>
+          <h4 style="margin-top:0.09in">Tools &amp; Instruments</h4>
+          <div class="chiplist">
+            <span class="chip">Herbalism Kit</span><span class="chip">Woodcarver's Tools</span>
+            <span class="chip">Shawm</span><span class="chip">Dulcimer</span><span class="chip">Lute</span>
+          </div>
+          <h4 style="margin-top:0.09in">Languages</h4>
+          <div class="chiplist"><span class="chip">Common</span><span class="chip">Druidic</span><span class="chip">Giant</span></div>
+        </div>
+
+        <div class="section-title">Human Features</div>
+        <div class="box">
+          <h4>Resourceful</h4>
+          <p>Gain Heroic Inspiration after completing a Long Rest.</p>
+          <h4 style="margin-top:0.08in">Origin Feat: Musician</h4>
+          <p>Play music during a Short or Long Rest to grant Heroic Inspiration to up to your Proficiency Bonus in allies within 60 feet.</p>
+        </div>
+
+        <div class="section-title">Class Features</div>
+        <div class="box" style="margin-bottom:0;">
+          <h4>Spellcasting</h4>
+          <p>Wisdom-based; your Druidic Focus serves as your spellcasting focus.</p>
+          <h4 style="margin-top:0.08in">Druidic</h4>
+          <p>Hidden messages in Druidic are automatically noticed by those who know Druidic. Others notice them with a DC 15 Investigation check but can't decipher them without magic.</p>
+          <h4 style="margin-top:0.08in">Primal Order · Warden</h4>
+          <p>Proficient with Martial weapons and Medium armor.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ============ PAGE 2 : BACK ============ -->
+<div class="page" style="display:flex; flex-direction:column;">
+  <div class="band" style="padding:0.16in 0.5in 0.15in;">
+    <div class="title-row">
+      <svg width="22" height="22" viewBox="0 0 24 24"><g stroke="#bfe7ee" stroke-width="1.1" stroke-linecap="round"><line x1="12" y1="3" x2="12" y2="21"/><line x1="19.79" y1="7.5" x2="4.21" y2="16.5"/><line x1="19.79" y1="16.5" x2="4.21" y2="7.5"/></g><g fill="#bfe7ee"><circle cx="12" cy="3" r="1"/><circle cx="12" cy="21" r="1"/><circle cx="19.79" cy="7.5" r="1"/><circle cx="4.21" cy="16.5" r="1"/><circle cx="19.79" cy="16.5" r="1"/><circle cx="4.21" cy="7.5" r="1"/></g></svg>
+      <div>
+        <div class="epithet" style="font-size:17pt;">SPELLCASTING &amp; FIELD KIT</div>
+        <div class="subtitle">The Frost-Beast &nbsp;·&nbsp; Back of Sheet</div>
+      </div>
+    </div>
+    <div class="spellstats" style="margin-top:0.1in;">
+      <div class="spellstat"><div class="slabel">Spellcasting Ability</div><div class="sval">Wisdom</div></div>
+      <div class="spellstat"><div class="slabel">Spell Save DC</div><div class="sval">13</div></div>
+      <div class="spellstat"><div class="slabel">Spell Attack Bonus</div><div class="sval">+5</div></div>
+      <div class="spellstat"><div class="slabel">Prepared / Day</div><div class="sval">4</div></div>
+      <div class="spellstat"><div class="slabel">Level 1 Slots</div><div class="sval" style="margin-top:1px;"><span class="slotbox"></span><span class="slotbox"></span></div></div>
+    </div>
+  </div>
+
+  <div class="content">
+    <div class="cols">
+      <div class="col" style="flex:1.05;">
+        <div class="section-title">Cantrips</div>
+        <div class="spell">
+          <div class="sname"><b>Shillelagh</b><span class="stagx">Bonus Action</span><span class="stagr">Touch</span><span class="stagr">1 Min</span></div>
+          <div class="sdesc">Your quarterstaff turns magical for 1 minute: use Wisdom instead of Strength for its attack and damage rolls, and its damage die becomes a d8.</div>
+        </div>
+        <div class="spell">
+          <div class="sname"><b>Produce Flame</b><span class="stagx">Bonus Action</span><span class="stagr">60 Ft</span><span class="stagr">Spell Atk</span><span class="stagr">10 Min</span></div>
+          <div class="sdesc">A flickering flame appears in your hand for the duration, shedding bright light in a 20-ft. radius and dim light for another 20 ft. As a Magic action, you can hurl it at a target within 60 feet: ranged spell attack, 1d8 fire damage on a hit.</div>
+        </div>
+
+        <div class="section-title" style="margin-top:0.12in;">Always Prepared</div>
+        <div class="spell">
+          <div class="sname"><b>Armor of Agathys</b><span class="stagx">Free 1/Day</span><span class="stagr">Self</span><span class="stagr">1 Hr</span></div>
+          <div class="sdesc">Gain 5 temporary hit points. Until you have no temporary hit points from any source, a creature that hits you with a melee attack takes 5 cold damage.</div>
+        </div>
+        <div class="spell">
+          <div class="sname"><b>Comprehend Languages</b><span class="stagx">Free 1/Day</span><span class="stagx">Ritual</span><span class="stagr">Self</span><span class="stagr">1 Hr</span></div>
+          <div class="sdesc">Understand any spoken language you hear and the literal meaning of any written text you see, at roughly a page per minute.</div>
+        </div>
+        <div class="spell">
+          <div class="sname"><b>Speak with Animals</b><span class="stagx">Ritual</span><span class="stagr">Self</span><span class="stagr">10 Min</span></div>
+          <div class="sdesc">Understand beasts and communicate simple ideas to them through sounds and gestures. Granted by Druidic.</div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="section-title">Prepared Spells</div>
+        <div class="spell">
+          <div class="sname"><b>Entangle</b><span class="stagx">Conc. 1 Min</span><span class="stagr">90 ft</span><span class="stagr">STR Save</span></div>
+          <div class="sdesc">Grasping weeds fill a 20-ft. square for up to 1 minute and become difficult terrain. Creatures there when it's cast must succeed on the save or be restrained. A restrained creature can take an action to make a Strength (Athletics) check against your save DC to break free.</div>
+        </div>
+        <div class="spell">
+          <div class="sname"><b>Healing Word</b><span class="stagx">Bonus Action</span><span class="stagr">60 ft</span></div>
+          <div class="sdesc">One creature you can see regains 1d4 plus your Wisdom modifier in hit points.</div>
+        </div>
+        <div class="spell">
+          <div class="sname"><b>Detect Magic</b><span class="stagx">Ritual</span><span class="stagx">Conc. 10 Min</span><span class="stagr">Self</span></div>
+          <div class="sdesc">You sense the presence of magic within 30 feet. Take your action to study a visible magic source in range and learn its school. Blocked by 1 ft. of stone, 1 in. of common metal, a thin sheet of lead, or 3 ft. of wood or dirt.</div>
+        </div>
+        <div class="spell">
+          <div class="sname"><b>Longstrider</b><span class="stagr">Touch</span><span class="stagr">1 hr</span></div>
+          <div class="sdesc">Touch a creature; its speed increases by 10 feet for the duration.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title" style="margin-top:0.02in;">Equipment</div>
+    <div class="currency-field">Currency <span class="cur-blank">3 gp, 7 cp</span></div>
+    <div class="equip-wrap">
+      <div>
+        <div class="equip-group">
+          <h5>Explorer's Pack</h5>
+          <ul>
+            <li>Backpack</li><li>Bedroll</li><li>Mess Kit</li><li>Tinderbox</li>
+            <li>Torches</li><li>Rations</li><li>Waterskin</li><li>50 ft. Hemp Rope</li>
+          </ul>
+        </div>
+        <div class="equip-group">
+          <h5>Tools</h5>
+          <ul>
+            <li>Herbalism Kit</li><li>Woodcarver's Tools</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="equip-group">
+          <h5>Battlefield / Utility Kit</h5>
+          <ul>
+            <li>Ball Bearings (1,000)</li><li>Caltrops (10)</li><li>Crowbar</li><li>Hammer</li>
+            <li>Pitons (10)</li><li>Block &amp; Tackle</li><li>Bell</li><li>Chalk</li><li>String</li><li>Soap</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="equip-group">
+          <h5>Armor &amp; Weapons</h5>
+          <ul>
+            <li>Scale Mail</li><li>Wooden Shield</li><li>Quarterstaff (Druidic Focus)</li>
+          </ul>
+        </div>
+        <div class="equip-group">
+          <h5>Other Possessions</h5>
+          <ul>
+            <li>Shawm</li><li>Small Knife</li><li>Whetstone</li><li>Common Clothes</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="found-wrap">
+      <div class="found-lines">
+        <span><span class="eqbox"></span><span class="eqblank"></span></span>
+        <span><span class="eqbox"></span><span class="eqblank"></span></span>
+        <span><span class="eqbox"></span><span class="eqblank"></span></span>
+        <span><span class="eqbox"></span><span class="eqblank"></span></span>
+      </div>
+      <div class="found-lines">
+        <span><span class="eqbox"></span><span class="eqblank"></span></span>
+        <span><span class="eqbox"></span><span class="eqblank"></span></span>
+        <span><span class="eqbox"></span><span class="eqblank"></span></span>
+        <span><span class="eqbox"></span><span class="eqblank"></span></span>
+      </div>
+      <div class="found-lines">
+        <span><span class="eqbox"></span><span class="eqblank"></span></span>
+        <span><span class="eqbox"></span><span class="eqblank"></span></span>
+        <span><span class="eqbox"></span><span class="eqblank"></span></span>
+        <span><span class="eqbox"></span><span class="eqblank"></span></span>
+      </div>
+      <div class="found-lines">
+        <span><span class="eqbox"></span><span class="eqblank"></span></span>
+        <span><span class="eqbox"></span><span class="eqblank"></span></span>
+        <span><span class="eqbox"></span><span class="eqblank"></span></span>
+        <span><span class="eqbox"></span><span class="eqblank"></span></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="origin">
+    <h3>Origin</h3>
+    <p>Born and raised in a druid enclave, he learned the names of frost and root before he learned his letters. The enclave's creed was distance: heal the world from behind its wards, judge it from afar. He couldn't hold to that creed. He left to stand in the path of loggers, poachers, and the companies that hired them, and learned that conviction alone doesn't stop steel and coin. What the enclave never taught him, the years since did: how to survive being outnumbered. He kept the old carving-craft and hardened everything else. These days he doesn't preach. He tracks, endures, and carves what protection he can into whatever's still standing, himself included. Somewhere past forty now. More scar tissue than idealism. The roots never let go entirely.</p>
+    <div class="quote">A rune-carving frost druid who combines ancient symbols, battlefield control, and primal transformation. He is not a scholar who studies nature from afar; he is a survivor who knows the old ways, walks into danger, and eventually becomes the thing others fear.</div>
+  </div>
+</div>
+
+</body>
+</html>
